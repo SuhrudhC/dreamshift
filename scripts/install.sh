@@ -59,7 +59,7 @@ if ! command -v pnpm >/dev/null; then
 fi
 # A pnpm before 10.5 cannot read pnpm-workspace.yaml: here even `pnpm -v` fails, so ask for its version outside the checkout.
 PNPM_VERSION="$(pnpm -v 2>/dev/null)" \
-  || fail "pnpm $(cd / && pnpm -v 2>/dev/null || true) does not work here. Dreamshift needs pnpm 10.5 or newer (npm install -g pnpm@latest)."
+  || fail "pnpm $(cd / && pnpm -v 2>/dev/null || true) does not work here. Dreamshift needs pnpm 10.5 or newer (npm install -g pnpm)."
 ok "pnpm $PNPM_VERSION"
 if command -v claude >/dev/null; then ok "Claude Code $(claude --version 2>/dev/null | head -1)"; else warn "Claude Code is missing. Install it: curl -fsSL https://claude.ai/install.sh | bash, then run claude once and sign in."; fi
 if [ -d "/Applications/Google Chrome.app" ] || [ -d "$HOME/Applications/Google Chrome.app" ]; then ok "Google Chrome"; else warn "Google Chrome is missing. Agents use it to check their work."; fi
